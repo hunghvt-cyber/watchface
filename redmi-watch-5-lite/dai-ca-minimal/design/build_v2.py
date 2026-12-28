@@ -72,5 +72,5 @@ buf=io.BytesIO()
 with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
  for f in sorted(P.rglob('*')):
   if f.is_file() and f.name!='preview-checks.png' and not (f.stem.startswith('hour') and int(f.stem[4:])>=12):z.write(f,Path('DaiCaMinimal')/f.relative_to(P))
-Path('redmi5lite/assets/watchface.zip.b64').write_text(base64.b64encode(buf.getvalue()).decode()+'\n')
+Path('assets/watchface.zip.b64').write_text(base64.b64encode(buf.getvalue()).decode()+'\n')
 print('Created',P,'packaged',len(buf.getvalue()),'bytes')

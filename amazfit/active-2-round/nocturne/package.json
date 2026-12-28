@@ -1,0 +1,14 @@
+{
+  "name": "amazfit-watchface",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal black Roman-numeral watch face for Amazfit Active 2 Round (466x466).",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=9.0.0"
+  },
+  "devDependencies": {
+    "@zeppos/zeus-cli": "1.10.3"
+  }
+}

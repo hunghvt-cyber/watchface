@@ -1,0 +1,21 @@
+# Dependencies & build intermediates
+node_modules/
+.npm-cache/
+dist/**/device/
+dist/**/app-side/
+*.zpk.tmp
+compiler/
+compiler.zip
+
+# Local investigation / tooling state (never commit)
+.investigation/
+.zepp/
+*.log
+qr-links/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+__pycache__/
+*.pyc

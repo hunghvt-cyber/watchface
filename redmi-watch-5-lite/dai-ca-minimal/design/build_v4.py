@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 import xml.etree.ElementTree as E
 import io,zipfile,base64
-R=Path(__file__).resolve().parents[1];P=R.parent/'watchface/v3/DaiCaMinimal';F=R/'design/fonts/BarlowCondensed-Bold.ttf'
+R=Path(__file__).resolve().parents[1];P=R/'watchface/v4/DaiCaMinimal';F=R/'design/fonts/BarlowCondensed-Bold.ttf'
 P.mkdir(parents=True,exist_ok=True)
 W,H=410,502;cw,ch=132,218
 
@@ -27,7 +27,7 @@ def project(aod=False):
   im=Image.new('L',(cw*2,ch),0)
   for j,c in enumerate(f'{h or 12:02d}'):im.paste(ims[f'digit{c}.png'],(j*cw,0))
   save(im,f'hour{h}.png')
- root=E.Element('FaceProject',DeviceType='3652',Id='928105003');s=E.SubElement(root,'Screen',Title='Dai Ca Stacked V3',Bitmap='preview.png')
+ root=E.Element('FaceProject',DeviceType='3652',Id='928105004');s=E.SubElement(root,'Screen',Title='Dai Ca Stacked V4',Bitmap='preview.png')
  def add(shape,name,x,y,w,h,**kw):
   at={k:str(v) for k,v in dict(Shape=shape,Name=name,X=x,Y=y,Width=w,Height=h,Alpha=255,Visible_Src=0,**kw).items()};return E.SubElement(s,'Widget',at)
  def image(name,x,y,w,h,f):add(30,name,x,y,w,h,Bitmap=f)
@@ -38,21 +38,21 @@ def project(aod=False):
  il('Hour12',x,34,cw*2,ch,'0811',[f'hour{h%12}.png' for h in range(24)])
  num('Minutes',x,250,cw*2,ch,'1011','digit')
  if not aod:
-  for n in range(10):save(text(str(n),29,16,38),f'small{n}.png')
-  save(text('/',29,12,38),'slash.png')
-  for n,t in enumerate(['CN','THỨ 2','THỨ 3','THỨ 4','THỨ 5','THỨ 6','THỨ 7']):save(text(t,29,90,40),f'week{n}.png')
+  for n in range(10):save(text(str(n),48,26,54),f'small{n}.png')
+  line=Image.new('L',(64,32),0);ImageDraw.Draw(line).line((20,15,43,15),fill=190,width=2);save(line,'date-line.png')
+  for n,t in enumerate(['CN','T2','T3','T4','T5','T6','T7']):save(text(t,29,90,40),f'week{n}.png')
   for pct in range(101):save(text(f'{pct}%',32,90,42),f'power{pct}.png')
-  il('Weekday',297,202,90,40,'2012',[f'week{n}.png' for n in range(7)])
-  num('Day',303,244,32,38,'1812','small');image('DateSlash',335,244,12,38,'slash.png');num('Month',347,244,32,38,'1012','small')
+  il('Weekday',297,145,90,40,'2012',[f'week{n}.png' for n in range(7)])
+  num('Day',316,203,52,54,'1812','small');image('DateDivider',310,252,64,32,'date-line.png');num('Month',316,279,52,54,'1012','small')
   il('BatteryPercent',297,364,90,42,'0841',[f'power{n}.png' for n in range(101)])
  def render(hour,minute,day=29,month=10,week=4,pct=59):
   im=ims['black.png'].copy();im.paste(ims[f'hour{hour%12}.png'],(x,34))
   for j,c in enumerate(f'{minute:02d}'):im.paste(ims[f'digit{c}.png'],(x+j*cw,250))
   if not aod:
-   im.paste(ims[f'week{week}.png'],(297,202));im.paste(ims[f'power{pct}.png'],(297,364))
-   for j,c in enumerate(f'{day:02d}'):im.paste(ims[f'small{c}.png'],(303+j*16,244))
-   im.paste(ims['slash.png'],(335,244))
-   for j,c in enumerate(f'{month:02d}'):im.paste(ims[f'small{c}.png'],(347+j*16,244))
+   im.paste(ims[f'week{week}.png'],(297,145));im.paste(ims[f'power{pct}.png'],(297,364))
+   for j,c in enumerate(f'{day:02d}'):im.paste(ims[f'small{c}.png'],(316+j*26,203))
+   im.paste(ims['date-line.png'],(310,252))
+   for j,c in enumerate(f'{month:02d}'):im.paste(ims[f'small{c}.png'],(316+j*26,279))
   return im
  preview=render(0,0);save(preview.resize((244,298),Image.Resampling.LANCZOS),'preview.png')
  preview.convert('RGB').save(path/'preview-full.png')

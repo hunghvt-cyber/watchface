@@ -1,28 +1,25 @@
-## V4 update
+# Watchface
 
-The right column now uses T2-T7/CN, day above month with a short horizontal divider, and battery percentage below. The large time and all AOD PNGs are unchanged from V3. ID: `928105004`. Download artifact `DaiCaMinimal-Stacked-v4-AOD`. Source generator: `design/build_v4.py`.
+Repo dùng chung cho các dự án watchface. Trước đây repo này có tên cũ là
+`redmi5lite` (Redmi Watch 5 Lite); nay đổi tên thành `watchface` và chia
+folder theo hãng / thiết bị để thêm watchface mới không lẫn hệ sinh thái.
 
-# Dai Ca Minimal — Redmi Watch 5 Lite
+## Cấu trúc theo khu vực
 
-For **Redmi Watch 5 Lite only**, 410 × 502 pixels.
+| Khu vực | Thiết bị | Watchface | Hệ sinh thái |
+| --- | --- | --- | --- |
+| [`amazfit/active-2-round/`](amazfit/active-2-round/nocturne/) | Amazfit Active 2 Round (466×466) | **Nocturne** — đen, La Mã, 2 kim, pin `%`, ngày `DD`, thứ `T2..CN`, AOD chỉ kim + hub | Zepp OS (`zeus-cli`, gói `.zab`) |
+| [`redmi-watch-5-lite/`](redmi-watch-5-lite/dai-ca-minimal/) | Redmi Watch 5 Lite (410×502) | **Dai Ca Minimal** (cũ, từ thời tên `redmi5lite`) — 12h xếp lớp, AOD outline | Gadgetbridge / EasyFace (gói `.bin`, build Windows) |
 
-## V3: Stacked 12-hour + outline AOD
+- Tài liệu quy trình + bài học đã kiểm chứng trên thiết bị thật:
+  [`docs/WATCHFACE-DEVELOPMENT-GUIDE.md`](docs/WATCHFACE-DEVELOPMENT-GUIDE.md) —
+  đọc trước khi làm watchface Zepp OS mới (có sẵn các bẫy khiến cài đặt lỗi
+  “Failed to unzip the package” và màn hình đen).
 
-- Large hour and minute in two rows, Barlow Condensed Bold at its natural proportions.
-- 12-hour clock without AM/PM, as requested.
-- Right column: Vietnamese weekday, DD/MM and battery percentage. No icons or weather.
-- Separate AOD project: only hour/minute outlines, black background, no seconds, animation, or other information.
-- AOD maximum nonblack pixel area over all 720 12-hour/minute combinations: 3.55%. This is a design metric, not a battery-life measurement.
-- ID `928105003`; v1 `928105001`; v2 `928105002`.
+## Thêm watchface mới
 
-Download `DaiCaMinimal-Stacked-v3-AOD` from the successful Windows workflow run, extract and install `DaiCaMinimal.bin` using an already connected Gadgetbridge on Android. Enable Always-on display in the watch's Display settings to test the included AOD layout. Real-device verification is still required for V3 and its AOD.
-
-## Sources
-
-`assets/watchface.zip.b64`: complete FPRJ and indexed-PNG assets, including `AOD/AOD.fprj`.
-
-Reproduce V3 with Pillow installed: `python design/build_v3.py`. The Barlow Condensed font and its SIL Open Font License are in `design/fonts/`.
-
-This build does not add an on-watch Edit panel. Different IDs let the watch distinguish versions; retention depends on watch storage and installer behavior.
-
-Tools: [EasyFace](https://github.com/m0tral/EasyFace), [Mi Create](https://github.com/ooflet/Mi-Create), [Gadgetbridge](https://gadgetbridge.org/).
+1. Tạo folder `<hang>/<thiet-bi>/<ten-watchface>/` (vd `amazfit/active-2-round/ten-moi/`).
+2. Đặt source + `README.md` riêng cho từng watchface (thiết bị, cách build, cách cài).
+3. Thêm dòng vào bảng ở trên.
+4. Không commit `node_modules/`, file tạm build, token đăng nhập hay nhật ký
+   thô — xem `.gitignore`.

@@ -1,0 +1,49 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1000006,
+    "appName": "Nocturne",
+    "appType": "watchface",
+    "version": {
+      "code": 2,
+      "name": "0.1.1"
+    },
+    "vender": "local",
+    "description": "Minimal black Roman-numeral watch face for Amazfit Active 2 Round (466x466).",
+    "icon": "images/preview.png"
+  },
+  "permissions": [],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "4.2",
+      "target": "4.2",
+      "minVersion": "4.2"
+    }
+  },
+  "targets": {
+    "active-2-round": {
+      "module": {
+        "watchface": {
+          "path": "watchface/round/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1
+        }
+      },
+      "platforms": [
+        {
+          "st": "r",
+          "sr": "w466"
+        }
+      ],
+      "designWidth": 466
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Nocturne"
+    }
+  },
+  "defaultLanguage": "en-US",
+  "debug": false
+}
